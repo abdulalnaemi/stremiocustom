@@ -1,0 +1,16 @@
+# Safety-first: ignore everything by default, then whitelist only clean project files.
+# This keeps secrets (.env SECRET_KEY, RD API key hardcoded in scratch/test scripts)
+# and runtime/scratch data out of the repo.
+*
+
+# --- clean, shareable project files ---
+!.gitignore
+!compose.yaml
+!.env.example
+!README.md
+!DEPLOY.md
+!aiostreams-config.example.json
+!test-stack.ps1
+!wsl-portproxy.ps1
+!ensure-up.sh
+!boot-check.sh

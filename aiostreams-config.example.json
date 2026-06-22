@@ -1,0 +1,35 @@
+{
+  "_comment": "VERIFIED AIOStreams config (v2.30) for RD + Torrentio, tuned to your 1080p/~5GB/cached-first preference. POST to /api/v1/user with this body; response returns {uuid, encryptedPassword}; install URL = /stremio/<uuid>/manifest.json. Tested 2026-06-22: a movie query returned 56 streams, ALL 1080p, top results cached ([RD+]), top pick ~1.6GB and confirmed to stream real MP4 bytes. The dashboard (/stremio/configure) is the friendly way to set this; this JSON is the scriptable equivalent. NOTE: /api/v1/user is rate-limited - don't hammer it.",
+  "password": "CHANGE_ME_strong_password",
+  "config": {
+    "services": [
+      { "id": "realdebrid", "enabled": true, "credentials": { "apiKey": "YOUR_REAL_DEBRID_API_KEY" } }
+    ],
+    "presets": [
+      {
+        "type": "torrentio",
+        "instanceId": "t1",
+        "enabled": true,
+        "options": { "name": "Torrentio", "timeout": 15000, "useMultipleInstances": false }
+      }
+    ],
+    "requiredResolutions": ["1080p"],
+    "size": { "global": { "min": 0, "max": 5368709120 } },
+    "sortCriteria": {
+      "global": [
+        { "key": "cached",     "direction": "desc" },
+        { "key": "resolution", "direction": "desc" },
+        { "key": "seeders",    "direction": "desc" }
+      ]
+    },
+    "formatter": { "id": "torrentio" }
+  },
+  "_notes": {
+    "sortKeys": "quality|resolution|language|subtitle|visualTag|audioTag|audioChannel|streamType|encode|size|service|seeders|private|age|addon|regexPatterns|cached|library|keyword|...|bitrate|releaseGroup",
+    "directions": "asc|desc",
+    "resolutionFilterFields": "requiredResolutions | excludedResolutions | includedResolutions (arrays of e.g. \"1080p\",\"2160p\",\"720p\")",
+    "size": "object { global: { min: <bytes>, max: <bytes> } }  (5 GB = 5368709120)",
+    "addMoreScrapers": "add more objects to presets[], e.g. a Comet preset, for wider coverage",
+    "trakt": "add via the dashboard (needs interactive OAuth login)"
+  }
+}
